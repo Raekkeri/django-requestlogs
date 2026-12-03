@@ -35,8 +35,8 @@ class IgnorePaths(object):
         exacts = paths - leading_wildcards - trailing_wildcards
 
         self.li = [s.__eq__ for s in exacts]
-        self.li.extend([lambda p: p.endswith(s[1:]) for s in leading_wildcards])
-        self.li.extend([lambda p: p.startswith(s[:-1]) for s in trailing_wildcards])
+        self.li.extend([lambda p, suffix=s[1:]: p.endswith(suffix) for s in leading_wildcards])
+        self.li.extend([lambda p, prefix=s[:-1]: p.startswith(prefix) for s in trailing_wildcards])
         self.li.extend([s.match for s in re_paths])
 
     def __call__(self, path):
